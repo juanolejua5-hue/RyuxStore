@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth" style="background-color: #070709;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryux Store | Catálogo Oficial Colombia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Cinzel & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            200: '#f3e5ab',
+                            300: '#fde047',
+                            400: '#f5d061',
+                            500: '#d4af37',
+                            600: '#b58d24',
+                            700: '#8a6614',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: #070709;
+            color: #f4f4f5;
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Black Marble & Gold Shimmer Background */
+        @keyframes goldShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .marble-bg {
+            background-color: #070709;
+            background-image:
+                radial-gradient(ellipse at 12% 15%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+                radial-gradient(ellipse at 88% 18%, rgba(243, 229, 171, 0.06) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+                linear-gradient(125deg, transparent 21%, rgba(212, 175, 55, 0.08) 22.5%, rgba(243, 229, 171, 0.03) 23.2%, transparent 25%),
+                linear-gradient(218deg, transparent 47%, rgba(212, 175, 55, 0.07) 48.5%, transparent 50.5%),
+                linear-gradient(15deg, transparent 66%, rgba(255, 255, 255, 0.03) 67.2%, transparent 69%);
+            background-attachment: fixed;
+            background-size: 160% 160%;
+            animation: goldShimmer 18s ease-in-out infinite;
+        }
+
+        /* Luxury Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fff6cc 0%, #f3e5ab 35%, #d4af37 68%, #9e731e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(26, 26, 32, 0.86) 0%, rgba(12, 12, 15, 0.94) 58%, rgba(7, 7, 9, 0.98) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(243, 229, 171, 0.12);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(243, 229, 171, 0.72);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 55, 0.18);
+        }
+
+        .weapon-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Horizontal Carousel with CSS Scroll-Snap */
+        .horizontal-carousel {
+            display: flex;
+            flex-direction: row;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            gap: 1.25rem;
+            padding: 0.75rem 0.25rem 1.75rem 0.25rem;
+        }
+
+        .horizontal-carousel > article {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .horizontal-carousel > article {
+                flex: 0 0 305px;
+                scroll-snap-align: start;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .horizontal-carousel > article {
+                flex: 0 0 320px;
+            }
+        }
+
+        /* Custom Gold Scrollbar */
+        .horizontal-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .horizontal-carousel::-webkit-scrollbar-track {
+            background: rgba(15, 15, 18, 0.92);
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+        .horizontal-carousel::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #8a6614, #f3e5ab, #d4af37);
+            border-radius: 9999px;
+            box-shadow: 0 0 10px rgba(243, 229, 171, 0.4);
+        }
+        .horizontal-carousel::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(90deg, #d4af37, #fde047, #f3e5ab);
+        }
+
+        /* Carousel Navigation Arrows */
+        .carousel-nav-btn {
+            background: rgba(7, 7, 9, 0.92);
+            border: 1.5px solid rgba(212, 175, 55, 0.7);
+            color: #f3e5ab;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.22);
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+        .carousel-nav-btn:hover {
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            color: #070709;
+            border-color: #fde047;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        /* Pulse Live Dot */
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        .live-dot {
+            animation: pulseLive 1.8s infinite ease-in-out;
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+            width: max-content;
+            max-width: 92vw;
+        }
+    </style>
+</head>
+<body class="marble-bg min-h-screen flex flex-col">
+
+    <!-- Top Luxury Header -->
+    <header class="sticky top-0 z-40 border-b border-yellow-500/25 bg-black/75 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand Emblem (Triple-click within 1.5s opens Admin PIN modal) -->
+            <button type="button" id="brand-logo-btn" class="flex items-center gap-3 text-left group focus:outline-none select-none cursor-pointer" title="Ryux Store">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a6614] p-[1.5px] shadow-[0_0_20px_rgba(212,175,55,0.35)]">
+                    <div class="w-full h-full rounded-[10px] bg-[#070709] flex items-center justify-center">
+                        <span class="font-display font-black text-lg sm:text-xl gold-text">R</span>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-lg sm:text-2xl tracking-wider gold-text leading-none">RYUX STORE</h1>
+                    <p class="text-[10px] sm:text-xs text-zinc-400 tracking-[0.2em] uppercase mt-0.5">Roblox Virtual Armory</p>
+                </div>
+            </button>
+
+            <!-- Live Sync Status & Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="sync-status-pill" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] sm:text-xs font-semibold">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                    <span id="sync-text">EN VIVO</span>
+                </div>
+
+                <button type="button" id="btn-sync-now" onclick="forceSyncNow()" class="px-3 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95" title="Sincronizar Ahora">
+                    <i id="sync-icon" class="fas fa-rotate"></i>
+                    <span class="hidden md:inline">Sincronizar</span>
+                </button>
+
+                <a href="https://wa.me/573186252976?text=Hola%20Ryux%20Store%2C%20quisiera%20consultar%20por%20el%20cat%C3%A1logo%20disponible." target="_blank" rel="noopener noreferrer" class="px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-[0_0_18px_rgba(16,185,129,0.3)] transition-all active:scale-95">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">+57 318 625 2976</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Switchable Navigation Tabs (Comprar / Vender) -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div class="inline-flex w-full sm:w-auto p-1.5 rounded-2xl bg-zinc-950/90 border border-[#d4af37]/30 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
+            <button type="button" id="tab-btn-buy" onclick="switchMainTab('buy')" class="flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] text-[#070709] shadow-[0_0_16px_rgba(212,175,55,0.35)]">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Comprar</span>
+            </button>
+            <button type="button" id="tab-btn-sell" onclick="switchMainTab('sell')" class="flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all text-zinc-300 hover:text-[#f3e5ab]">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <span>Vender</span>
+                <span id="sell-tab-count" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-zinc-800 text-[#f3e5ab] hidden">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================== SECTION: COMPRAR ===================== -->
+        <div id="section-buy">
+            <!-- Hero -->
+            <section class="text-center mb-6 sm:mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/35 text-[#f3e5ab] text-[11px] font-bold uppercase tracking-widest mb-3">
+                    <i class="fas fa-bolt"></i> Stock actualizado en vivo • Entrega inmediata
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-black tracking-wide mb-2">
+                    <span class="gold-text">Catálogo Oficial</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Desliza hacia los lados para explorar nuestras armas. Compra seguro por WhatsApp con verificación Roblox (<strong class="text-[#f3e5ab]">scfgfsdufg</strong>).
+                </p>
+            </section>
+
+            <!-- Search & Category Filter Bar -->
+            <section class="glass-card rounded-2xl p-3 sm:p-4 mb-6">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                        <button type="button" id="cat-btn-all" onclick="setCategory('all')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-[#d4af37] text-[#070709] transition-all">
+                            Todas (0)
+                        </button>
+                        <button type="button" id="cat-btn-chroma" onclick="setCategory('chroma')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-300 hover:text-[#f3e5ab] border border-zinc-800 transition-all">
+                            Chroma
+                        </button>
+                        <button type="button" id="cat-btn-godly" onclick="setCategory('godly')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-300 hover:text-[#f3e5ab] border border-zinc-800 transition-all">
+                            Godly
+                        </button>
+                        <button type="button" id="cat-btn-ancient" onclick="setCategory('ancient')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-300 hover:text-[#f3e5ab] border border-zinc-800 transition-all">
+                            Ancient
+                        </button>
+                        <button type="button" id="cat-btn-vintage" onclick="setCategory('vintage')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-300 hover:text-[#f3e5ab] border border-zinc-800 transition-all">
+                            Especial
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1 sm:w-56">
+                            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="buy-search-input" oninput="handleSearch(this.value)" placeholder="Buscar arma..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/80 border border-zinc-700 focus:border-[#d4af37] text-xs text-white placeholder-zinc-500 focus:outline-none">
+                        </div>
+                        <select id="buy-sort-select" onchange="handleSort(this.value)" class="px-3 py-2 rounded-xl bg-black/80 border border-zinc-700 focus:border-[#d4af37] text-xs text-zinc-200 focus:outline-none">
+                            <option value="default">Orden</option>
+                            <option value="price-asc">Menor precio</option>
+                            <option value="price-desc">Mayor precio</option>
+                            <option value="name-asc">A - Z</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Horizontal Weapon Carousel (Comprar) -->
+            <section class="relative">
+                <div class="flex items-center justify-between text-[11px] text-[#f3e5ab]/90 font-bold uppercase tracking-widest mb-2 px-1">
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-arrows-left-right"></i> Desliza para ver el stock
+                    </span>
+                    <span id="last-sync-label" class="text-zinc-400 font-medium normal-case tracking-normal">Sincronizando...</span>
+                </div>
+
+                <button type="button" onclick="scrollCarousel('weapons-carousel', -1)" aria-label="Anterior" class="carousel-nav-btn hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full items-center justify-center text-2xl font-black leading-none cursor-pointer">
+                    ‹
+                </button>
+
+                <div id="weapons-carousel" class="horizontal-carousel">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <button type="button" onclick="scrollCarousel('weapons-carousel', 1)" aria-label="Siguiente" class="carousel-nav-btn hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full items-center justify-center text-2xl font-black leading-none cursor-pointer">
+                    ›
+                </button>
+            </section>
+        </div>
+
+        <!-- ===================== SECTION: VENDER (LO QUE PAGO) ===================== -->
+        <div id="section-sell" class="hidden space-y-6">
+            <!-- Hero -->
+            <section class="text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold uppercase tracking-widest mb-3">
+                    <i class="fas fa-coins"></i> Te compro tus armas • Pago en Robux o COP
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-black tracking-wide mb-2">
+                    <span class="gold-text">Lo que Pago</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Revisa cuánto estoy pagando hoy en <strong class="text-[#f3e5ab]">Robux</strong> o <strong class="text-emerald-300">Dinero Colombiano (COP)</strong>.
+                </p>
+            </section>
+
+            <!-- Protocolo para Venderme tu Arma (3 Gold-Accented Steps) -->
+            <section class="glass-card rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5 pb-3 border-b border-[#d4af37]/25">
+                    <h3 class="font-display font-bold text-lg sm:text-xl gold-text flex items-center gap-2.5">
+                        <i class="fas fa-shield-halved text-[#d4af37]"></i>
+                        Protocolo para Venderme tu Arma
+                    </h3>
+                    <span class="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest">3 pasos simples y seguros</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Step 1 -->
+                    <div class="rounded-xl bg-black/55 border border-[#d4af37]/30 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a6614] text-[#070709] font-display font-black text-base flex items-center justify-center shadow-[0_0_16px_rgba(212,175,55,0.35)]">
+                            1
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base leading-snug">Agrégame en Roblox</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Usuario: <strong class="text-[#f3e5ab] select-all">scfgfsdufg</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="rounded-xl bg-black/55 border border-[#d4af37]/30 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a6614] text-[#070709] font-display font-black text-base flex items-center justify-center shadow-[0_0_16px_rgba(212,175,55,0.35)]">
+                            2
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base leading-snug">Entrega el arma</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Nos vemos dentro del juego y haces el intercambio seguro.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="rounded-xl bg-black/55 border border-[#d4af37]/30 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-[#f3e5ab] via-[#d4af37] to-[#8a6614] text-[#070709] font-display font-black text-base flex items-center justify-center shadow-[0_0_16px_rgba(212,175,55,0.35)]">
+                            3
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base leading-snug">Cobra la opción que elegiste</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Recibe tu pago inmediato en <strong class="text-[#f3e5ab]">Robux</strong> o <strong class="text-emerald-300">COP</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Buyback Horizontal Carousel -->
+            <section class="relative">
+                <div class="flex items-center justify-between text-[11px] text-[#f3e5ab]/90 font-bold uppercase tracking-widest mb-2 px-1">
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-fire"></i> Lista de Compra Activa
+                    </span>
+                    <span id="buyback-count-label" class="text-zinc-400 font-medium normal-case tracking-normal">0 armas</span>
+                </div>
+
+                <button type="button" onclick="scrollCarousel('buyback-carousel', -1)" aria-label="Anterior" class="carousel-nav-btn hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full items-center justify-center text-2xl font-black leading-none cursor-pointer">
+                    ‹
+                </button>
+
+                <div id="buyback-carousel" class="horizontal-carousel">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <button type="button" onclick="scrollCarousel('buyback-carousel', 1)" aria-label="Siguiente" class="carousel-nav-btn hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full items-center justify-center text-2xl font-black leading-none cursor-pointer">
+                    ›
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#d4af37]/20 bg-black/80 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold gold-text text-sm">RYUX STORE</span>
+                <span>•</span>
+                <span>Verificación Roblox: <strong class="text-[#f3e5ab]">scfgfsdufg</strong></span>
+            </div>
+            <div>
+                Atención y entregas: <a href="https://wa.me/573186252976" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">+57 318 625 2976</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-2xl p-6 w-full max-w-sm text-center border border-[#d4af37]/50">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center text-[#f3e5ab] text-xl mb-3">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl gold-text mb-1">Admin Panel</h3>
+            <p class="text-xs text-zinc-400 mb-4">Ingresa tu PIN de administrador para gestionar Ryux Store.</p>
+            <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl bg-black border border-[#d4af37]/40 focus:border-[#f3e5ab] text-white focus:outline-none mb-3">
+            <p id="pin-error" class="text-xs text-red-400 hidden mb-3">PIN incorrecto. Intenta nuevamente.</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold">Cancelar</button>
+                <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] hover:opacity-95 text-[#070709] text-sm font-bold">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Panel Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-4">
+        <div class="glass-card rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col border border-[#d4af37]/50 overflow-hidden">
+            <!-- Admin Header -->
+            <div class="px-4 sm:px-6 py-4 border-b border-[#d4af37]/25 bg-zinc-950/90 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl gold-text flex items-center gap-2">
+                        <i class="fas fa-shield-halved"></i> Ryux Store Admin Panel
+                    </h3>
+                    <p id="admin-save-status" class="text-xs text-emerald-400 font-semibold mt-0.5">Listo y sincronizado</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="forceSyncNow()" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-bold flex items-center gap-1.5">
+                        <i class="fas fa-rotate"></i> Sincronizar Ahora
+                    </button>
+                    <button type="button" id="admin-new-weapon-btn" onclick="addNewWeapon()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] text-[#070709] text-xs font-bold flex items-center gap-1.5 hover:opacity-95">
+                        <i class="fas fa-plus"></i> Nueva Arma
+                    </button>
+                    <button type="button" id="admin-new-buyback-btn" onclick="addNewBuybackItem()" class="hidden px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 text-[#070709] text-xs font-bold flex items-center gap-1.5 hover:opacity-95">
+                        <i class="fas fa-plus"></i> Agregar Precio Compra
+                    </button>
+                    <button type="button" onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="px-4 sm:px-6 pt-3 bg-zinc-950/60 border-b border-[#d4af37]/15 flex items-center gap-2 overflow-x-auto">
+                <button type="button" id="admin-tab-weapons" onclick="switchAdminTab('weapons')" class="px-4 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap border-b-2 border-[#f3e5ab] text-[#f3e5ab] bg-zinc-900/70 transition-colors">
+                    <i class="fas fa-boxes-stacked mr-1"></i> Stock Comprar
+                </button>
+                <button type="button" id="admin-tab-buyback" onclick="switchAdminTab('buyback')" class="px-4 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap border-b-2 border-transparent text-zinc-400 hover:text-[#f3e5ab] transition-colors flex items-center gap-1.5">
+                    <i class="fas fa-hand-holding-dollar"></i> Precios Vender (Lo que pago)
+                    <span id="admin-buyback-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">0</span>
+                </button>
+            </div>
+
+            <!-- Admin Scrollable Lists -->
+            <div id="admin-weapons-list" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4"></div>
+            <div id="admin-buyback-list" class="hidden p-4 sm:p-6 overflow-y-auto flex-1 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        "use strict";
+
+        // ============================================================
+        // CONFIGURATION & CONSTANTS
+        // ============================================================
+        const FIREBASE_BASE_URL = "https://ryux-store-default-rtdb.firebaseio.com";
+        const DB_ROOT_URL = `${FIREBASE_BASE_URL}/ryux_store_v3.json`;
+        const DB_CATALOG_URL = `${FIREBASE_BASE_URL}/ryux_store_v3/catalog.json`;
+        const DB_BUYBACK_URL = `${FIREBASE_BASE_URL}/ryux_store_v3/buyback.json`;
+        const DB_IMAGES_URL = `${FIREBASE_BASE_URL}/ryux_store_v3/images`;
+
+        const LOCAL_CATALOG_KEY = "ryux_store_v3_catalog";
+        const LOCAL_BUYBACK_KEY = "ryux_store_v3_buyback";
+        const LOCAL_IMAGES_KEY = "ryux_store_v3_images";
+
+        const ADMIN_PIN = "2976";
+        const ROBLOX_USER = "scfgfsdufg";
+        const WHATSAPP_NUMBER = "573186252976";
+        const POLL_INTERVAL_MS = 5000;
+
+        // Both lists start COMPLETELY EMPTY by default (do not auto-populate)
+        const DEFAULT_WEAPONS = [];
+        const DEFAULT_BUYBACK = [];
+
+        const CATEGORY_LABELS = {
+            chroma: "CHROMA",
+            godly: "GODLY",
+            ancient: "ANCIENT",
+            vintage: "ESPECIAL"
+        };
+
+        // ============================================================
+        // STATE
+        // ============================================================
+        let catalogWeapons = [];
+        let catalogUpdatedAt = 0;
+        let buybackItems = [];
+        let buybackUpdatedAt = 0;
+        let imagesMap = {}; // { [id]: { dataUrl, updatedAt, fileName } }
+
+        let activeCategory = "all";
+        let activeSearch = "";
+        let activeSort = "default";
+        let adminOpen = false;
+        let isPolling = false;
+
+        let catalogDebounceTimer = null;
+        let buybackDebounceTimer = null;
+
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+        let keyBuffer = "";
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatCOP(amount) {
+            const num = Number(amount) || 0;
+            return "$" + num.toLocaleString("es-CO");
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const el = document.createElement("div");
+            const colors = type === "error"
+                ? "bg-red-950/95 border-red-500/60 text-red-200"
+                : type === "info"
+                ? "bg-zinc-900/95 border-[#d4af37]/50 text-[#f3e5ab]"
+                : "bg-emerald-950/95 border-emerald-500/60 text-emerald-200";
+            el.className = `px-4 py-2.5 rounded-xl border text-xs font-bold shadow-2xl backdrop-blur-md transition-all duration-300 ${colors}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        function setSyncIndicator(state, text) {
+            const dot = document.getElementById("sync-dot");
+            const label = document.getElementById("sync-text");
+            const adminStatus = document.getElementById("admin-save-status");
+            if (label) label.textContent = text;
+            if (adminStatus) {
+                adminStatus.textContent = text;
+                adminStatus.className = state === "error"
+                    ? "text-xs text-red-400 font-semibold mt-0.5"
+                    : state === "saving"
+                    ? "text-xs text-[#f3e5ab] font-semibold mt-0.5"
+                    : "text-xs text-emerald-400 font-semibold mt-0.5";
+            }
+            if (dot) {
+                dot.className = state === "error"
+                    ? "w-2 h-2 rounded-full bg-red-500"
+                    : state === "saving"
+                    ? "w-2 h-2 rounded-full bg-[#f3e5ab] animate-ping"
+                    : "w-2 h-2 rounded-full bg-emerald-400 live-dot";
+            }
+        }
+
+        function getPlaceholderSVG(name, id) {
+            const lower = String(name || "").toLowerCase();
+            let gradA = "#f3e5ab", gradB = "#8a6614", accent = "#ffffff";
+            let path = "M22 78 L78 22 L84 28 L28 84 Z M60 16 L84 40 M16 60 L40 84";
+
+            if (lower.includes("chroma")) {
+                gradA = "#ec4899"; gradB = "#3b82f6"; accent = "#fde047";
+            } else if (lower.includes("heart")) {
+                gradA = "#fb7185"; gradB = "#be123c"; accent = "#ffe4e6";
+                path = "M50 82 C20 62 12 40 28 24 C38 14 48 22 50 30 C52 22 62 14 72 24 C88 40 80 62 50 82 Z";
+            } else if (lower.includes("dark")) {
+                gradA = "#a855f7"; gradB = "#3b0764"; accent = "#e9d5ff";
+            } else if (lower.includes("ice") || lower.includes("bat")) {
+                gradA = "#38bdf8"; gradB = "#0c4a6e"; accent = "#e0f2fe";
+                path = "M50 12 L62 46 L88 50 L62 58 L50 88 L38 58 L12 50 L38 46 Z";
+            } else if (lower.includes("ember")) {
+                gradA = "#fb923c"; gradB = "#991b1b"; accent = "#fef08a";
+                path = "M50 14 C64 32 76 44 74 62 C72 78 60 88 50 88 C40 88 28 78 26 62 C24 44 36 32 50 14 Z";
+            }
+
+            const gradId = `g_${String(id || "x").replace(/[^a-zA-Z0-9]/g, "")}_${Math.floor(Math.random() * 10000)}`;
+            return `
+                <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${gradA}"/>
+                            <stop offset="100%" stop-color="${gradB}"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="40" fill="url(#${gradId})" opacity="0.14"/>
+                    <circle cx="50" cy="50" r="34" fill="none" stroke="url(#${gradId})" stroke-width="1.2" opacity="0.5" stroke-dasharray="4 3"/>
+                    <path d="${path}" fill="url(#${gradId})" stroke="${accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+
+        function getImagesSignature(mapObj) {
+            if (!mapObj || typeof mapObj !== "object") return "";
+            return Object.keys(mapObj)
+                .sort()
+                .map(k => `${k}:${mapObj[k] && mapObj[k].updatedAt ? mapObj[k].updatedAt : 0}`)
+                .join("|");
+        }
+
+        function isAnyAdminInputFocused() {
+            const active = document.activeElement;
+            if (!active) return false;
+            const modal = document.getElementById("admin-modal");
+            return Boolean(modal && modal.contains(active) && ["INPUT", "SELECT", "TEXTAREA"].includes(active.tagName));
+        }
+
+        // ============================================================
+        // LOCAL STORAGE
+        // ============================================================
+        function loadFromLocalStorage() {
+            try {
+                const rawCat = localStorage.getItem(LOCAL_CATALOG_KEY);
+                if (rawCat) {
+                    const parsed = JSON.parse(rawCat);
+                    if (parsed && Array.isArray(parsed.weapons)) {
+                        catalogWeapons = parsed.weapons;
+                        catalogUpdatedAt = Number(parsed.updatedAt) || 0;
+                    }
+                } else {
+                    catalogWeapons = DEFAULT_WEAPONS.slice();
+                }
+            } catch (e) {
+                catalogWeapons = [];
+            }
+
+            try {
+                const rawBb = localStorage.getItem(LOCAL_BUYBACK_KEY);
+                if (rawBb) {
+                    const parsed = JSON.parse(rawBb);
+                    if (parsed && Array.isArray(parsed.items)) {
+                        buybackItems = parsed.items;
+                        buybackUpdatedAt = Number(parsed.updatedAt) || 0;
+                    }
+                } else {
+                    buybackItems = DEFAULT_BUYBACK.slice();
+                }
+            } catch (e) {
+                buybackItems = [];
+            }
+
+            try {
+                const rawImgs = localStorage.getItem(LOCAL_IMAGES_KEY);
+                if (rawImgs) {
+                    const parsed = JSON.parse(rawImgs);
+                    if (parsed && typeof parsed === "object") {
+                        imagesMap = parsed;
+                    }
+                }
+            } catch (e) {
+                imagesMap = {};
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_CATALOG_KEY, JSON.stringify({ weapons: catalogWeapons, updatedAt: catalogUpdatedAt }));
+            } catch (e) { /* ignore quota errors */ }
+            try {
+                localStorage.setItem(LOCAL_BUYBACK_KEY, JSON.stringify({ items: buybackItems, updatedAt: buybackUpdatedAt }));
+            } catch (e) { /* ignore quota errors */ }
+            try {
+                localStorage.setItem(LOCAL_IMAGES_KEY, JSON.stringify(imagesMap));
+            } catch (e) { /* ignore quota errors for large image caches */ }
+        }
+
+        // ============================================================
+        // FIREBASE REALTIME DATABASE SYNC
+        // ============================================================
+        async function pushCatalogToFirebase() {
+            catalogUpdatedAt = Date.now();
+            saveToLocalStorage();
+            setSyncIndicator("saving", "Guardando catálogo...");
+            try {
+                const res = await fetch(DB_CATALOG_URL, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ weapons: catalogWeapons, updatedAt: catalogUpdatedAt })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                setSyncIndicator("live", "EN VIVO");
+            } catch (err) {
+                console.warn("Firebase catalog push failed:", err);
+                setSyncIndicator("error", "SIN CONEXIÓN");
+                showToast("Guardado local. Error al subir a Firebase.", "error");
+            }
+        }
+
+        async function pushBuybackToFirebase() {
+            buybackUpdatedAt = Date.now();
+            saveToLocalStorage();
+            setSyncIndicator("saving", "Guardando precios...");
+            try {
+                const res = await fetch(DB_BUYBACK_URL, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ items: buybackItems, updatedAt: buybackUpdatedAt })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                setSyncIndicator("live", "EN VIVO");
+            } catch (err) {
+                console.warn("Firebase buyback push failed:", err);
+                setSyncIndicator("error", "SIN CONEXIÓN");
+                showToast("Guardado local. Error al subir a Firebase.", "error");
+            }
+        }
+
+        async function pushImageToFirebase(id, dataUrl, fileName) {
+            const payload = {
+                dataUrl: dataUrl,
+                fileName: fileName || "image.jpg",
+                updatedAt: Date.now()
+            };
+            imagesMap[id] = payload;
+            saveToLocalStorage();
+            setSyncIndicator("saving", "Subiendo imagen...");
+            try {
+                const res = await fetch(`${DB_IMAGES_URL}/${encodeURIComponent(id)}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                setSyncIndicator("live", "EN VIVO");
+                showToast("Imagen guardada en vivo", "success");
+            } catch (err) {
+                console.warn("Firebase image push failed:", err);
+                setSyncIndicator("error", "Error imagen");
+                showToast("No se pudo subir la imagen a Firebase", "error");
+            }
+            renderWeaponsCarousel();
+            renderBuybackCarousel();
+            if (adminOpen && !isAnyAdminInputFocused()) {
+                renderAdminWeaponsList();
+                renderAdminBuybackList();
+            }
+        }
+
+        async function removeImageFromFirebase(id) {
+            delete imagesMap[id];
+            saveToLocalStorage();
+            setSyncIndicator("saving", "Quitando imagen...");
+            try {
+                await fetch(`${DB_IMAGES_URL}/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+                setSyncIndicator("live", "EN VIVO");
+                showToast("Imagen eliminada", "info");
+            } catch (err) {
+                console.warn("Firebase image delete failed:", err);
+                setSyncIndicator("error", "Error imagen");
+            }
+            renderWeaponsCarousel();
+            renderBuybackCarousel();
+            if (adminOpen) {
+                renderAdminWeaponsList();
+                renderAdminBuybackList();
+            }
+        }
+
+        async function pollFirebase(isManual = false) {
+            if (isPolling) return;
+            isPolling = true;
+            const icon = document.getElementById("sync-icon");
+            if (isManual && icon) icon.classList.add("fa-spin");
+
+            try {
+                const res = await fetch(DB_ROOT_URL, { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                let changed = false;
+
+                if (data && typeof data === "object") {
+                    // Catalog
+                    if (data.catalog && Array.isArray(data.catalog.weapons)) {
+                        const remoteTime = Number(data.catalog.updatedAt) || 0;
+                        if (remoteTime !== catalogUpdatedAt || isManual) {
+                            catalogWeapons = data.catalog.weapons;
+                            catalogUpdatedAt = remoteTime;
+                            changed = true;
+                        }
+                    }
+
+                    // Buyback
+                    if (data.buyback && Array.isArray(data.buyback.items)) {
+                        const remoteTime = Number(data.buyback.updatedAt) || 0;
+                        if (remoteTime !== buybackUpdatedAt || isManual) {
+                            buybackItems = data.buyback.items;
+                            buybackUpdatedAt = remoteTime;
+                            changed = true;
+                        }
+                    }
+
+                    // Images
+                    if (data.images && typeof data.images === "object") {
+                        if (getImagesSignature(data.images) !== getImagesSignature(imagesMap) || isManual) {
+                            imagesMap = data.images;
+                            changed = true;
+                        }
+                    }
+                }
+
+                if (changed) {
+                    saveToLocalStorage();
+                    renderWeaponsCarousel();
+                    renderBuybackCarousel();
+                    if (adminOpen && !isAnyAdminInputFocused()) {
+                        renderAdminWeaponsList();
+                        renderAdminBuybackList();
+                    }
+                    if (isManual) showToast("Sincronizado con Firebase", "info");
+                }
+
+                setSyncIndicator("live", "EN VIVO");
+                const nowStr = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                const labelEl = document.getElementById("last-sync-label");
+                if (labelEl) labelEl.textContent = `Última revisión: ${nowStr}`;
+            } catch (err) {
+                console.warn("Firebase poll warning:", err);
+                setSyncIndicator("error", "SIN CONEXIÓN");
+            } finally {
+                isPolling = false;
+                if (icon) icon.classList.remove("fa-spin");
+            }
+        }
+
+        function forceSyncNow() {
+            pollFirebase(true);
+        }
+
+        // ============================================================
+        // NAVIGATION & CAROUSEL CONTROLS
+        // ============================================================
+        function switchMainTab(tab) {
+            const buySec = document.getElementById("section-buy");
+            const sellSec = document.getElementById("section-sell");
+            const buyBtn = document.getElementById("tab-btn-buy");
+            const sellBtn = document.getElementById("tab-btn-sell");
+
+            const activeCls = "flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] text-[#070709] shadow-[0_0_16px_rgba(212,175,55,0.35)]";
+            const idleCls = "flex-1 sm:flex-none px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all text-zinc-300 hover:text-[#f3e5ab]";
+
+            if (tab === "sell") {
+                buySec.classList.add("hidden");
+                sellSec.classList.remove("hidden");
+                sellBtn.className = activeCls;
+                buyBtn.className = idleCls;
+            } else {
+                sellSec.classList.add("hidden");
+                buySec.classList.remove("hidden");
+                buyBtn.className = activeCls;
+                sellBtn.className = idleCls;
+            }
+        }
+
+        function scrollCarousel(id, direction) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const amount = Math.max(280, el.clientWidth * 0.78);
+            el.scrollBy({ left: direction * amount, behavior: "smooth" });
+        }
+
+        // ============================================================
+        // COMPRAR RENDERING
+        // ============================================================
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-300 hover:text-[#f3e5ab] border border-zinc-800 transition-all";
+            });
+            const activeBtn = document.getElementById(`cat-btn-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-[#d4af37] text-[#070709] transition-all";
+            }
+            renderWeaponsCarousel();
+        }
+
+        function handleSearch(val) {
+            activeSearch = String(val || "");
+            renderWeaponsCarousel();
+        }
+
+        function handleSort(val) {
+            activeSort = val;
+            renderWeaponsCarousel();
+        }
+
+        function buildBuyWhatsAppUrl(weapon) {
+            const msg = `Hola Ryux Store, quiero comprar *${weapon.name}* (${formatCOP(weapon.price)} COP). Mi usuario de verificación es: ${ROBLOX_USER}`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function renderWeaponsCarousel() {
+            const container = document.getElementById("weapons-carousel");
+            if (!container) return;
+
+            const allBtn = document.getElementById("cat-btn-all");
+            if (allBtn) allBtn.textContent = `Todas (${catalogWeapons.length})`;
+
+            if (catalogWeapons.length === 0) {
+                container.innerHTML = `
+                    <div class="w-full py-16 px-6 rounded-2xl glass-card border-dashed border-[#d4af37]/30 text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#f3e5ab] text-2xl">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg gold-text mb-1">Catálogo vacío por ahora</h4>
+                        <p class="text-xs sm:text-sm text-zinc-400">Pronto agregaremos nuevas armas en stock.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let items = catalogWeapons.filter(w => {
+                const matchCat = activeCategory === "all" || w.category === activeCategory;
+                const matchSearch = String(w.name || "").toLowerCase().includes(activeSearch.trim().toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (activeSort === "price-asc") items.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+            else if (activeSort === "price-desc") items.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+            else if (activeSort === "name-asc") items.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="w-full text-center py-12 px-4 rounded-2xl glass-card text-zinc-400 text-sm">No se encontraron armas con ese filtro.</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(w => {
+                const stock = Number(w.stock) || 0;
+                const isAvailable = stock > 0;
+                const imgRec = imagesMap[w.id];
+                const hasImg = imgRec && imgRec.dataUrl && String(imgRec.dataUrl).startsWith("data:image");
+                const safeName = escapeHtml(w.name);
+                const catLabel = CATEGORY_LABELS[w.category] || "ARMA";
+
+                const badge = isAvailable
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">DISPONIBLE (${stock})</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-600/20 border border-red-500/50 text-red-300">NO DISPONIBLE</span>`;
+
+                const media = hasImg
+                    ? `<img src="${imgRec.dataUrl}" alt="${safeName}" class="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:scale-105" />`
+                    : getPlaceholderSVG(w.name, w.id);
+
+                return `
+                    <article class="glass-card weapon-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group ${isAvailable ? "" : "opacity-75"}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2 py-0.5 rounded-md bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3e5ab] text-[10px] font-bold tracking-wider">${catLabel}</span>
+                                ${badge}
+                            </div>
+                            <div class="h-44 sm:h-48 w-full rounded-xl bg-black/55 border border-white/5 flex items-center justify-center p-3 mb-4 overflow-hidden">
+                                ${media}
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white leading-snug mb-1 truncate" title="${safeName}">${safeName}</h3>
+                            <p class="text-2xl font-black gold-text mb-4">${formatCOP(w.price)}</p>
+                        </div>
+                        <a href="${buildBuyWhatsAppUrl(w)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95 ${
+                            isAvailable
+                                ? "bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white shadow-[0_6px_18px_rgba(16,185,129,0.28)]"
+                                : "bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-600"
+                        }">
+                            <i class="fab fa-whatsapp text-base"></i>
+                            ${isAvailable ? "Comprar por WhatsApp" : "Consultar disponibilidad"}
+                        </a>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ============================================================
+        // VENDER (BUYBACK) RENDERING
+        // ============================================================
+        function buildSellWhatsAppUrl(item) {
+            const parts = [];
+            if (Number(item.payCop) > 0) parts.push(`${formatCOP(item.payCop)} COP`);
+            if (Number(item.payRobux) > 0) parts.push(`${Number(item.payRobux).toLocaleString("es-CO")} Robux`);
+            const payout = parts.length ? parts.join(" / ") : "precio a convenir";
+            const msg = `Hola Ryux Store, quiero venderte mi arma *${item.name}* por *${payout}*. Mi usuario de Roblox es: ${ROBLOX_USER}`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function renderBuybackCarousel() {
+            const container = document.getElementById("buyback-carousel");
+            const countLabel = document.getElementById("buyback-count-label");
+            const tabBadge = document.getElementById("sell-tab-count");
+            const adminBadge = document.getElementById("admin-buyback-badge");
+
+            const count = buybackItems.length;
+            if (countLabel) countLabel.textContent = `${count} arma${count === 1 ? "" : "s"}`;
+            if (tabBadge) {
+                tabBadge.textContent = count;
+                tabBadge.classList.toggle("hidden", count === 0);
+            }
+            if (adminBadge) adminBadge.textContent = count;
+
+            if (!container) return;
+
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="w-full py-16 px-6 rounded-2xl glass-card border-dashed border-[#d4af37]/30 text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#f3e5ab] text-2xl">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg gold-text mb-1">Lista de compra vacía por ahora</h4>
+                        <p class="text-xs sm:text-sm text-zinc-400">Cuando publiquemos precios de compra aparecerán aquí.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = buybackItems.map(item => {
+                const isBuying = String(item.status || "COMPRANDO").toUpperCase() === "COMPRANDO";
+                const imgRec = imagesMap[item.id];
+                const hasImg = imgRec && imgRec.dataUrl && String(imgRec.dataUrl).startsWith("data:image");
+                const safeName = escapeHtml(item.name);
+                const copVal = Number(item.payCop) || 0;
+                const robuxVal = Number(item.payRobux) || 0;
+
+                const badge = isBuying
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">COMPRANDO</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-600/20 border border-red-500/50 text-red-300">PAUSADO</span>`;
+
+                const media = hasImg
+                    ? `<img src="${imgRec.dataUrl}" alt="${safeName}" class="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:scale-105" />`
+                    : getPlaceholderSVG(item.name, item.id);
+
+                return `
+                    <article class="glass-card weapon-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group ${isBuying ? "" : "opacity-75"}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2 py-0.5 rounded-md bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f3e5ab] text-[10px] font-bold tracking-wider">LO QUE PAGO</span>
+                                ${badge}
+                            </div>
+                            <div class="h-44 sm:h-48 w-full rounded-xl bg-black/55 border border-white/5 flex items-center justify-center p-3 mb-4 overflow-hidden">
+                                ${media}
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white leading-snug mb-2 truncate" title="${safeName}">${safeName}</h3>
+                            <div class="space-y-1 mb-4">
+                                ${copVal > 0 ? `<p class="text-lg font-black text-emerald-400 flex items-center gap-1.5"><i class="fas fa-money-bill-wave text-sm"></i> ${formatCOP(copVal)} <span class="text-xs font-semibold text-zinc-400">COP</span></p>` : ""}
+                                ${robuxVal > 0 ? `<p class="text-lg font-black gold-text flex items-center gap-1.5"><i class="fas fa-cube text-[#d4af37] text-sm"></i> ${robuxVal.toLocaleString("es-CO")} <span class="text-xs font-semibold text-zinc-400">Robux</span></p>` : ""}
+                                ${copVal === 0 && robuxVal === 0 ? `<p class="text-sm font-bold text-zinc-400">Precio a convenir</p>` : ""}
+                            </div>
+                        </div>
+                        <a href="${buildSellWhatsAppUrl(item)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95 ${
+                            isBuying
+                                ? "bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white shadow-[0_6px_18px_rgba(16,185,129,0.28)]"
+                                : "bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-600"
+                        }">
+                            <i class="fab fa-whatsapp text-base"></i>
+                            ${isBuying ? "Vender por WhatsApp" : "Consultar si compro"}
+                        </a>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ============================================================
+        // ADMIN PANEL & PIN MODAL
+        // ============================================================
+        function openPinModal() {
+            const modal = document.getElementById("pin-modal");
+            const input = document.getElementById("pin-input");
+            const err = document.getElementById("pin-error");
+            if (!modal || !input) return;
+            input.value = "";
+            if (err) err.classList.add("hidden");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closePinModal() {
+            const modal = document.getElementById("pin-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function verifyAdminPin() {
+            const input = document.getElementById("pin-input");
+            const err = document.getElementById("pin-error");
+            if (!input) return;
+            if (input.value.trim() === ADMIN_PIN) {
+                closePinModal();
+                openAdminPanel();
+            } else {
+                if (err) err.classList.remove("hidden");
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        function openAdminPanel() {
+            adminOpen = true;
+            const modal = document.getElementById("admin-modal");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            renderAdminWeaponsList();
+            renderAdminBuybackList();
+        }
+
+        function closeAdminPanel() {
+            adminOpen = false;
+            const modal = document.getElementById("admin-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchAdminTab(tab) {
+            const wList = document.getElementById("admin-weapons-list");
+            const bList = document.getElementById("admin-buyback-list");
+            const wTab = document.getElementById("admin-tab-weapons");
+            const bTab = document.getElementById("admin-tab-buyback");
+            const wBtn = document.getElementById("admin-new-weapon-btn");
+            const bBtn = document.getElementById("admin-new-buyback-btn");
+
+            const activeCls = "px-4 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap border-b-2 border-[#f3e5ab] text-[#f3e5ab] bg-zinc-900/70 transition-colors flex items-center gap-1.5";
+            const idleCls = "px-4 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap border-b-2 border-transparent text-zinc-400 hover:text-[#f3e5ab] transition-colors flex items-center gap-1.5";
+
+            if (tab === "buyback") {
+                wList.classList.add("hidden");
+                bList.classList.remove("hidden");
+                wBtn.classList.add("hidden");
+                bBtn.classList.remove("hidden");
+                wTab.className = idleCls;
+                bTab.className = activeCls;
+                renderAdminBuybackList();
+            } else {
+                bList.classList.add("hidden");
+                wList.classList.remove("hidden");
+                bBtn.classList.add("hidden");
+                wBtn.classList.remove("hidden");
+                bTab.className = idleCls;
+                wTab.className = activeCls;
+                renderAdminWeaponsList();
+            }
+        }
+
+        // ---- Admin: Stock Comprar ----
+        function renderAdminWeaponsList() {
+            const container = document.getElementById("admin-weapons-list");
+            if (!container) return;
+
+            if (catalogWeapons.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-zinc-400 text-sm">Sin armas todavía. Toca <strong class="text-[#f3e5ab]">Nueva Arma</strong> arriba para agregar la primera.</div>`;
+                return;
+            }
+
+            container.innerHTML = catalogWeapons.map((w, idx) => {
+                const imgRec = imagesMap[w.id];
+                const hasImg = imgRec && imgRec.dataUrl;
+                const thumb = hasImg
+                    ? `<img src="${imgRec.dataUrl}" class="w-full h-full object-contain rounded-lg" />`
+                    : getPlaceholderSVG(w.name, w.id);
+
+                return `
+                    <div class="bg-zinc-950/85 border border-[#d4af37]/25 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="w-16 h-16 rounded-xl bg-black border border-zinc-800 p-1.5 flex items-center justify-center overflow-hidden">
+                                ${thumb}
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-[#d4af37]/35 text-[#f3e5ab] text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fas fa-camera"></i> Foto
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, '${escapeHtml(w.id)}')">
+                                </label>
+                                ${hasImg ? `<button type="button" onclick="removeImageFromFirebase('${escapeHtml(w.id)}')" class="px-2 py-1 rounded-lg bg-red-950/60 hover:bg-red-700 border border-red-500/30 text-red-300 text-[10px] font-bold">Quitar foto</button>` : ""}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
+                            <input type="text" value="${escapeHtml(w.name)}" oninput="updateWeaponField(${idx}, 'name', this.value)" placeholder="Nombre del arma" class="col-span-2 sm:col-span-2 px-3 py-2 rounded-xl bg-black border border-zinc-700 focus:border-[#d4af37] text-xs text-white focus:outline-none">
+                            <input type="number" value="${Number(w.price) || 0}" oninput="updateWeaponField(${idx}, 'price', this.value)" placeholder="Precio COP" class="px-3 py-2 rounded-xl bg-black border border-zinc-700 focus:border-[#d4af37] text-xs text-[#f3e5ab] font-bold focus:outline-none">
+                            <select onchange="updateWeaponField(${idx}, 'category', this.value)" class="px-2 py-2 rounded-xl bg-black border border-zinc-700 focus:border-[#d4af37] text-xs text-zinc-200 focus:outline-none">
+                                <option value="chroma" ${w.category === 'chroma' ? 'selected' : ''}>Chroma</option>
+                                <option value="godly" ${w.category === 'godly' ? 'selected' : ''}>Godly</option>
+                                <option value="ancient" ${w.category === 'ancient' ? 'selected' : ''}>Ancient</option>
+                                <option value="vintage" ${w.category === 'vintage' ? 'selected' : ''}>Especial</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                            <div class="flex items-center gap-1.5 bg-black border border-zinc-700 rounded-xl px-2 py-1">
+                                <button type="button" onclick="adjustStock(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">-</button>
+                                <span id="admin-stock-${idx}" class="w-8 text-center text-xs font-black text-emerald-300">${Number(w.stock) || 0}</span>
+                                <button type="button" onclick="adjustStock(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">+</button>
+                            </div>
+                            <button type="button" onclick="deleteWeapon(${idx})" class="w-9 h-9 rounded-xl bg-red-950/60 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white flex items-center justify-center" title="Eliminar">
+                                <i class="fas fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateWeaponField(idx, field, val) {
+            if (!catalogWeapons[idx]) return;
+            catalogWeapons[idx][field] = field === "price" ? (Number(val) || 0) : val;
+            renderWeaponsCarousel();
+            clearTimeout(catalogDebounceTimer);
+            setSyncIndicator("saving", "Guardando cambios...");
+            catalogDebounceTimer = setTimeout(() => pushCatalogToFirebase(), 350);
+        }
+
+        function adjustStock(idx, delta) {
+            if (!catalogWeapons[idx]) return;
+            catalogWeapons[idx].stock = Math.max(0, (Number(catalogWeapons[idx].stock) || 0) + delta);
+            const span = document.getElementById(`admin-stock-${idx}`);
+            if (span) span.textContent = catalogWeapons[idx].stock;
+            renderWeaponsCarousel();
+            pushCatalogToFirebase();
+        }
+
+        function addNewWeapon() {
+            const newId = "w_" + Date.now();
+            catalogWeapons.unshift({ id: newId, name: "Nueva Arma", price: 10000, stock: 1, category: "godly" });
+            renderWeaponsCarousel();
+            renderAdminWeaponsList();
+            pushCatalogToFirebase();
+            showToast("Arma agregada", "info");
+        }
+
+        function deleteWeapon(idx) {
+            if (!catalogWeapons[idx]) return;
+            const removed = catalogWeapons.splice(idx, 1)[0];
+            renderWeaponsCarousel();
+            renderAdminWeaponsList();
+            pushCatalogToFirebase();
+            showToast(`Eliminada: ${removed.name}`, "info");
+        }
+
+        // ---- Admin: Precios Vender (Lo que pago) ----
+        function renderAdminBuybackList() {
+            const container = document.getElementById("admin-buyback-list");
+            if (!container) return;
+
+            if (buybackItems.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-zinc-400 text-sm">Sin precios de compra todavía. Toca <strong class="text-emerald-300">Agregar Precio Compra</strong> arriba.</div>`;
+                return;
+            }
+
+            container.innerHTML = buybackItems.map((item, idx) => {
+                const imgRec = imagesMap[item.id];
+                const hasImg = imgRec && imgRec.dataUrl;
+                const isBuying = String(item.status || "COMPRANDO").toUpperCase() === "COMPRANDO";
+                const thumb = hasImg
+                    ? `<img src="${imgRec.dataUrl}" class="w-full h-full object-contain rounded-lg" />`
+                    : getPlaceholderSVG(item.name, item.id);
+
+                return `
+                    <div class="bg-zinc-950/85 border border-[#d4af37]/25 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="w-16 h-16 rounded-xl bg-black border border-zinc-800 p-1.5 flex items-center justify-center overflow-hidden">
+                                ${thumb}
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-[#d4af37]/35 text-[#f3e5ab] text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fas fa-camera"></i> Foto
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, '${escapeHtml(item.id)}')">
+                                </label>
+                                ${hasImg ? `<button type="button" onclick="removeImageFromFirebase('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-red-950/60 hover:bg-red-700 border border-red-500/30 text-red-300 text-[10px] font-bold">Quitar foto</button>` : ""}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+                            <input type="text" value="${escapeHtml(item.name)}" oninput="updateBuybackField(${idx}, 'name', this.value)" placeholder="Nombre del arma" class="px-3 py-2 rounded-xl bg-black border border-zinc-700 focus:border-[#d4af37] text-xs text-white focus:outline-none">
+                            <input type="number" value="${Number(item.payCop) || 0}" oninput="updateBuybackField(${idx}, 'payCop', this.value)" placeholder="Pago COP ($)" class="px-3 py-2 rounded-xl bg-black border border-zinc-700 focus:border-emerald-500 text-xs text-emerald-300 font-bold focus:outline-none">
+                            <input type="number" value="${Number(item.payRobux) || 0}" oninput="updateBuybackField(${idx}, 'payRobux', this.value)" placeholder="Pago Robux" class="px-3 py-2 rounded-xl bg-black border border-zinc-700 focus:border-[#d4af37] text-xs text-[#f3e5ab] font-bold focus:outline-none">
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                            <button type="button" onclick="toggleBuybackStatus(${idx})" class="px-3 py-2 rounded-xl text-[11px] font-bold border transition-colors ${
+                                isBuying
+                                    ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/30"
+                                    : "bg-red-950/60 border-red-500/40 text-red-300 hover:bg-red-900/60"
+                            }">
+                                ${isBuying ? "COMPRANDO" : "PAUSADO"}
+                            </button>
+                            <button type="button" onclick="deleteBuybackItem(${idx})" class="w-9 h-9 rounded-xl bg-red-950/60 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white flex items-center justify-center" title="Eliminar">
+                                <i class="fas fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateBuybackField(idx, field, val) {
+            if (!buybackItems[idx]) return;
+            buybackItems[idx][field] = (field === "payCop" || field === "payRobux") ? (Number(val) || 0) : val;
+            renderBuybackCarousel();
+            clearTimeout(buybackDebounceTimer);
+            setSyncIndicator("saving", "Guardando precios...");
+            buybackDebounceTimer = setTimeout(() => pushBuybackToFirebase(), 350);
+        }
+
+        function toggleBuybackStatus(idx) {
+            if (!buybackItems[idx]) return;
+            buybackItems[idx].status = String(buybackItems[idx].status || "COMPRANDO").toUpperCase() === "COMPRANDO" ? "PAUSADO" : "COMPRANDO";
+            renderBuybackCarousel();
+            renderAdminBuybackList();
+            pushBuybackToFirebase();
+        }
+
+        function addNewBuybackItem() {
+            const newId = "b_" + Date.now();
+            buybackItems.unshift({ id: newId, name: "Arma a Comprar", payCop: 15000, payRobux: 500, status: "COMPRANDO" });
+            renderBuybackCarousel();
+            renderAdminBuybackList();
+            pushBuybackToFirebase();
+            showToast("Precio de compra agregado", "info");
+        }
+
+        function deleteBuybackItem(idx) {
+            if (!buybackItems[idx]) return;
+            const removed = buybackItems.splice(idx, 1)[0];
+            renderBuybackCarousel();
+            renderAdminBuybackList();
+            pushBuybackToFirebase();
+            showToast(`Eliminada: ${removed.name}`, "info");
+        }
+
+        // ============================================================
+        // UNIVERSAL JPEG IMAGE COMPRESSION (HTML5 Canvas)
+        // ============================================================
+        function handleImageUpload(event, itemId) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 400;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#070709";
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    pushImageToFirebase(itemId, jpegDataUrl, file.name);
+                };
+                img.onerror = () => showToast("Archivo de imagen inválido", "error");
+                img.src = e.target.result;
+            };
+            reader.onerror = () => showToast("No se pudo leer la imagen", "error");
+            reader.readAsDataURL(file);
+        }
+
+        // ============================================================
+        // ADMIN TRIGGERS & INITIALIZATION
+        // ============================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            // Triple-click logo trigger (within 1.5s)
+            const logoBtn = document.getElementById("brand-logo-btn");
+            if (logoBtn) {
+                logoBtn.addEventListener("click", () => {
+                    logoClickCount++;
+                    clearTimeout(logoClickTimer);
+                    if (logoClickCount >= 3) {
+                        logoClickCount = 0;
+                        openPinModal();
+                    } else {
+                        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
+                    }
+                });
+            }
+
+            // Keyboard "ryuxadmin" trigger
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && document.activeElement && document.activeElement.id === "pin-input") {
+                    verifyAdminPin();
+                    return;
+                }
+                if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+                if (e.key && e.key.length === 1) {
+                    keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-12);
+                    if (keyBuffer.includes("ryuxadmin")) {
+                        keyBuffer = "";
+                        openPinModal();
+                    }
+                }
+            });
+
+            // Boot app
+            loadFromLocalStorage();
+            renderWeaponsCarousel();
+            renderBuybackCarousel();
+            pollFirebase(false);
+
+            // Auto-poll Firebase every 5 seconds
+            setInterval(() => pollFirebase(false), POLL_INTERVAL_MS);
+
+            // Instant sync when returning to the tab
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") pollFirebase(false);
+            });
+            window.addEventListener("focus", () => pollFirebase(false));
+        });
+    </script>
+</body>
+</html>
